@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0b0f">
+<title>Dark JR Movies</title>
+<style>
+:root{--bg:#09090d;--panel:#14141b;--muted:#a5a5b2;--red:#f04452;--line:#292932}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,Helvetica,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#0b0b0fee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1100px;margin:auto;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.logo{font-size:21px;font-weight:900;letter-spacing:.4px}.logo span{color:var(--red)}
+.pill{border:1px solid #5b252c;color:#ff9ca4;background:#281217;padding:7px 11px;border-radius:20px;font-size:11px}
+main{max-width:1100px;margin:auto;padding:24px 18px 60px}
+.hero{padding:30px 24px;border:1px solid #392027;border-radius:20px;background:radial-gradient(ellipse at 85% 20%,#61202c 0,transparent 45%),linear-gradient(120deg,#211017,#111118 65%);margin-bottom:24px}
+.eyebrow{color:#ff8b96;font-size:11px;font-weight:bold;letter-spacing:2px}.hero h1{font-size:clamp(30px,6vw,48px);margin:10px 0}.hero p{color:#c5c1c9;max-width:540px;line-height:1.55;margin:0}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+input,select{background:var(--panel);border:1px solid var(--line);border-radius:11px;color:white;padding:13px 14px;font-size:14px;outline:none}
+input{flex:1;min-width:180px}select{min-width:145px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:25px 0 14px}.sectionhead h2{font-size:19px;margin:0}.count{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:15px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:#74313b}
+.poster{height:205px;background:linear-gradient(145deg,#292934,#17171e);display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;color:#8f8f9b;font-size:12px;position:relative}
+.poster:before{content:"DARK JR";position:absolute;top:12px;left:12px;color:#ff7c88;font-size:9px;letter-spacing:1px;font-weight:bold}
+.poster .symbol{font-size:36px;display:block;margin-bottom:8px;color:#5f5f6b}
+.info{padding:12px}.info h3{font-size:14px;margin:0 0 7px;line-height:1.3}.meta{font-size:11px;color:var(--muted);margin-bottom:12px}
+.link{display:block;text-align:center;text-decoration:none;background:var(--red);color:#fff;border-radius:8px;padding:9px;font-size:12px;font-weight:bold}
+.link.disabled{background:#303039;color:#aaa;pointer-events:none}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:35px 10px;border:1px dashed var(--line);border-radius:14px}
+footer{border-top:1px solid var(--line);padding:22px 18px;text-align:center;color:#858590;font-size:12px;line-height:1.6}
+.note{margin-top:22px;padding:13px 15px;border-radius:12px;background:#17151a;border:1px solid #342b35;color:#c1bbc5;font-size:12px;line-height:1.55}
+@media(min-width:700px){.poster{height:245px}.grid{grid-template-columns:repeat(auto-fill,minmax(185px,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="logo">DARK <span>JR</span> MOVIES</div><div class="pill">MOVIE HUB</div></div></header>
+<main>
+<section class="hero"><div class="eyebrow">YOUR MOVIE DESTINATION</div><h1>Movies. Shows. <span style="color:#ff6977">All in one place.</span></h1><p>Apni pasand ki movie khojo, details dekho aur official watch ya download source par jao.</p></section>
+<div class="controls">
+<input id="search" type="search" placeholder="Search movie or series..." aria-label="Search">
+<select id="category" aria-label="Category"><option value="all">All Categories</option><option>Bollywood</option><option>Hollywood</option><option>South</option><option>Web Series</option></select>
+<select id="language" aria-label="Language"><option value="all">All Languages</option><option>Hindi</option><option>English</option><option>Tamil</option><option>Telugu</option></select>
+</div>
+<div class="sectionhead"><h2>Latest Movies</h2><span class="count" id="count"></span></div>
+<div class="grid" id="movies"></div>
+<div class="note"><b>Site owner note:</b> Nayi movie add karne ke liye neeche diye gaye <code>MOVIES</code> list mein title, category, language aur authorized official URL edit karein. Bina login wali site par koi bhi visitor page dekh sakta hai; isliye is version mein public admin-edit form nahi hai. Sirf woh links add karein jinke share/download ki permission ho.</div>
+</main>
+<footer>© <span id="year"></span> Dark JR Movies · Fan-made movie discovery page<br>Availability and rights belong to the respective platforms and copyright owners.</footer>
+<script>
+// Add or edit entries here. Use only authorized official watch/download URLs.
+const MOVIES = [
+  {title:"Add your first movie",category:"Bollywood",language:"Hindi",year:"2026",url:""}
+];
+const grid=document.getElementById('movies'), search=document.getElementById('search'), category=document.getElementById('category'), language=document.getElementById('language');
+function render(){
+ const q=search.value.trim().toLowerCase(), c=category.value, l=language.value;
+ const list=MOVIES.filter(m=>(m.title.toLowerCase().includes(q))&&(c==='all'||m.category===c)&&(l==='all'||m.language===l));
+ document.getElementById('count').textContent=list.length+' titles';
+ grid.innerHTML='';
+ if(!list.length){grid.innerHTML='<div class="empty">No movies found. Try another search.</div>';return;}
+ list.forEach(m=>{
+  const card=document.createElement('article');card.className='card';
+  const poster=document.createElement('div');poster.className='poster';poster.innerHTML='<div><span class="symbol">▶</span>Movie poster</div>';
+  const info=document.createElement('div');info.className='info';
+  const h=document.createElement('h3');h.textContent=m.title;
+  const meta=document.createElement('div');meta.className='meta';meta.textContent=[m.category,m.language,m.year].filter(Boolean).join(' • ');
+  const a=document.createElement('a');a.className='link'+(m.url?'':' disabled');a.textContent=m.url?'Official Watch / Download':'Link not added';a.href=m.url||'#';if(m.url){a.target='_blank';a.rel='noopener noreferrer';}
+  info.append(h,meta,a);card.append(poster,info);grid.append(card);
+ });
+}
+[search,category,language].forEach(el=>el.addEventListener('input',render));
+document.getElementById('year').textContent=new Date().getFullYear();render();
+</script>
+</body>
+</html>
